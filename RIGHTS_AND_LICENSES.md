@@ -1,9 +1,7 @@
 # Rights and licensing boundary
 
-UTP currently has no top-level license grant. Unless an individual file
-says otherwise, public access to project-owned integration code, scripts,
-documentation, tests, and original patch content does not grant permission to
-copy, modify, redistribute, sublicense, or sell it.
+UTP's project-owned integration code, scripts, documentation, tests and
+original patch content are released under the [MIT License](LICENSE).
 
 The project builds against or studies pinned third-party projects and release
 inputs, including OldUnreal Unreal Tournament v469e, SDL2, FruCoRe/OpenGLDrv,

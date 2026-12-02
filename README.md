@@ -205,7 +205,7 @@ your device, its OS version and the steps that led to it.
 
 ## License
 
-UTP has no top-level reuse license. Public access to this repository does not
+UTP's own code is released under the [MIT License](LICENSE). That license does not
 relicense OldUnreal v469e, SDL2, FruCoRe/OpenGLDrv, OpenAL Soft, mpg123,
 libsndfile, libxmp, Epic game data, or the official runtime. Each keeps its own
 terms. See [RIGHTS_AND_LICENSES.md](RIGHTS_AND_LICENSES.md).
