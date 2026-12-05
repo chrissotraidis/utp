@@ -1,5 +1,9 @@
 # UTP status
 
+## To do: week of 7 December 2026
+
+1. **iOS 15 test build ([#6](https://github.com/chrissotraidis/utp/issues/6), Chris decides).** A second test build was promised to fomalsd on 24 October. UTP's AGENTS.md pauses releases and UTP now ships recipes only, so a test IPA needs an exception. Otherwise tell fomalsd it isn't coming.
+
 - **State:** DEVELOPER PREVIEW
 - **Current PRD gate:** Preview 1 physical-device acceptance is partial. The native host, offline gameplay, touch controls, audio, controller-at-launch, safe in-place updates, and iPhone/iPad presentation work on physical hardware; the input and broader acceptance debt is tracked explicitly.
 - **Last passing gate:** The complete test suite, signed physical iPhone/iPad build, package verification, offline physical play, controller gameplay, audio, and pre/post update preservation checks pass for the Preview 1 candidate.
