@@ -46,10 +46,16 @@ below. A listed request is not a promise that it belongs in the next preview.
 - **Small original-menu text and square/incorrect shadow or alpha effects:** both
   are already open defects below. Native Retina output does not resolve the
   stock UWindow scaling limitation.
-- **iOS 15 and iOS 16 requests:** the current binary deliberately targets iOS and
-  iPadOS 17 or later. Lowering the deployment target is unproven compatibility
-  expansion, not a supported-runtime repair. The reported iOS 16.6.1 launch
-  failure is therefore not evidence of a regression on the supported target.
+- **iOS 15 and iOS 16 requests:** the default build still targets iOS and
+  iPadOS 17 or later (`UT99_IOS_MIN=17.0`). Issue #6's opt-in iOS 15-16 build
+  path (`UT99_IOS_MIN=15.0` or `16.0`) now compiles the host app, transformed
+  engine, audio/media libraries, SDL, runtime shims, and FruCoRe Metal library
+  with version-matched AIR/Metal shader metadata (AIR 2.4 / Metal 2.4 / metallib
+  1.2.6 for iOS 15; AIR 2.5 / Metal 3.0 for iOS 16), passes strict binary and
+  metallib header audits, and splits the iOS 15 Files picker for folders vs ZIP
+  archives. It remains experimental until an iOS 15/16 tester verifies
+  installation, launch, rendering, audio, input, lifecycle, and game-data import
+  on physical hardware.
 - **Installation and App Store availability:** the unsigned sideloading flow is
   documented. TestFlight, App Store, and website distribution remain separate
   permission, review, privacy, and release-operations work.

@@ -2,7 +2,7 @@
 
 ## To do: week of 7 December 2026
 
-1. **iOS 15 test build ([#6](https://github.com/chrissotraidis/utp/issues/6), Chris decides).** A second test build was promised to fomalsd on 24 October. UTP's AGENTS.md pauses releases and UTP now ships recipes only, so a test IPA needs an exception. Otherwise tell fomalsd it isn't coming.
+1. **iOS 15 test build ([#6](https://github.com/chrissotraidis/utp/issues/6), Chris decides).** The opt-in `UT99_IOS_MIN=15.0` / `16.0` build path is ported onto current `main` with the FruCoRe Metal shader fix (AIR 2.4 / Metal 2.4 / metallib 1.2.6 for iOS 15; AIR 2.5 / Metal 3.0 for iOS 16), stricter `metal-objdump` shader header/IR audits, iOS 15 orientation fallback, and separate iOS 15 Folder/ZIP document pickers. The default target remains iOS 17.0. UTP's AGENTS.md pauses public releases and UTP now ships recipes only, so publishing a test IPA still needs an explicit exception and physical iPadOS 15.5 verification.
 
 - **State:** DEVELOPER PREVIEW
 - **Current PRD gate:** Preview 1 physical-device acceptance is partial. The native host, offline gameplay, touch controls, audio, controller-at-launch, safe in-place updates, and iPhone/iPad presentation work on physical hardware; the input and broader acceptance debt is tracked explicitly.
