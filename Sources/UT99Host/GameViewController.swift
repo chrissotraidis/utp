@@ -375,10 +375,16 @@ final class GameViewController: GCEventViewController, MTKViewDelegate, UIDocume
     private func requestLandscapeGeometryIfNeeded() {
         guard let scene = view.window?.windowScene,
               !scene.interfaceOrientation.isLandscape else { return }
-        setNeedsUpdateOfSupportedInterfaceOrientations()
-        let preferences = UIWindowScene.GeometryPreferences.iOS(interfaceOrientations: .landscape)
-        scene.requestGeometryUpdate(preferences) { error in
-            NSLog("UT99 landscape geometry request failed: %@", error.localizedDescription)
+        if #available(iOS 16.0, *) {
+            setNeedsUpdateOfSupportedInterfaceOrientations()
+            let preferences = UIWindowScene.GeometryPreferences.iOS(interfaceOrientations: .landscape)
+            scene.requestGeometryUpdate(preferences) { error in
+                NSLog("UT99 landscape geometry request failed: %@", error.localizedDescription)
+            }
+        } else {
+            // iOS 15 honors the Info.plist and controller masks; ask UIKit's
+            // legacy rotation coordinator to reconcile a portrait launch.
+            UIViewController.attemptRotationToDeviceOrientation()
         }
         NSLog("UT99 requested landscape scene geometry from orientation=%ld",
               Int(scene.interfaceOrientation.rawValue))
@@ -4942,8 +4948,35 @@ final class GameViewController: GCEventViewController, MTKViewDelegate, UIDocume
             statusLabel.text = "A game-data import is already in progress"
             return
         }
+        if #available(iOS 16.0, *) {
+            presentGameDataPicker(contentTypes: [.folder, .zip])
+        } else {
+            // iOS 15's Files sheet does not reliably allow selecting both
+            // folders and ZIP archives when combined in one picker.
+            let sheet = UIAlertController(
+                title: "Import Game Data",
+                message: "Choose a UT99 folder or a .zip archive containing Maps, Music, Sounds, and Textures.",
+                preferredStyle: .actionSheet
+            )
+            sheet.addAction(UIAlertAction(title: "Choose Folder", style: .default) { [weak self] _ in
+                self?.presentGameDataPicker(contentTypes: [.folder])
+            })
+            sheet.addAction(UIAlertAction(title: "Choose ZIP Archive", style: .default) { [weak self] _ in
+                self?.presentGameDataPicker(contentTypes: [.zip])
+            })
+            sheet.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+            if let popover = sheet.popoverPresentationController {
+                popover.sourceView = view
+                popover.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.midY, width: 1, height: 1)
+                popover.permittedArrowDirections = []
+            }
+            present(sheet, animated: true)
+        }
+    }
+
+    private func presentGameDataPicker(contentTypes: [UTType]) {
         documentPickerPurpose = .gameData
-        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.folder, .zip], asCopy: false)
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: contentTypes, asCopy: false)
         picker.delegate = self
         present(picker, animated: true)
     }

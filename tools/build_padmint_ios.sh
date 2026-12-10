@@ -17,7 +17,7 @@ make bootstrap
 echo "UTP: preparing OldUnreal's 469e macOS release"
 make mac-baseline
 echo "UTP: building the iOS engine and app"
-make ios-engine-real-package
+UT99_IOS_MIN="${UT99_IOS_MIN:-17.0}" make ios-engine-real-package
 
 app="$root/build/ios-engine-real-app/Build/Products/Debug-iphoneos/UT99Apple.app"
 test -x "$app/UT99Apple"
